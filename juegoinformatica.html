@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎮 Juego de Preguntas para Informática</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #222;
+      color: #fff;
+      text-align: center;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: #333;
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    #options {
+      display: grid;
+      gap: 10px;
+      margin: 20px 0;
+    }
+
+    button {
+      padding: 10px 15px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    #options button {
+      background: #555;
+      color: white;
+    }
+
+    #options button.correct {
+      background: green;
+    }
+
+    #options button.wrong {
+      background: crimson;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>🎮 Juego de Preguntas</h1>
+    <section id="quiz">
+      <p id="question">Pregunta aparecerá aquí</p>
+      <div id="options"></div>
+      <p id="feedback"></p>
+      <button id="nextBtn" disabled>Siguiente</button>
+    </section>
+
+    <section id="result" class="hidden">
+      <h2>¡Juego terminado!</h2>
+      <p>Tu puntaje: <span id="score"></span></p>
+      <button onclick="location.reload()">Jugar de nuevo</button>
+    </section>
+  </main>
+
+  <script>
+    const questions = [
+      {
+        q: "¿Cuál es el videojuego más vendido de la historia hasta hoy?",
+        options: ["Fortnite", "Minecraft", "GTA V", "Call of Duty: Warzone"],
+        answer: "Minecraft"
+      },
+      {
+        q: "¿Qué compañía creó la consola Nintendo Switch?",
+        options: ["Sony", "Nintendo", "Microsoft", "Sega"],
+        answer: "Nintendo"
+      },
+      {
+        q: "¿En qué videojuego aparece el personaje llamado “Creeper”?",
+        options: ["Roblox", "Minecraft", "Terraria", "Fortnite"],
+        answer: "Minecraft"
+      },
+      {
+        q: "¿Cuál de estos videojuegos es un battle royale?",
+        options: ["Fortnite", "FIFA 24", "The Legend of Zelda: Tears of the Kingdom", "Among Us"],
+        answer: "Fortnite"
+      },
+      {
+        q: "¿Qué significa “FPS” en el mundo de los videojuegos?",
+        options: ["First Person Shooter", "Free Play System", "Fast Play Setup", "Fun Player Screen"],
+        answer: "First Person Shooter"
+      },
+      {
+        q: "¿Cuál de estos juegos pertenece al género de deportes?",
+        options: ["Valorant", "Rocket League", "Genshin Impact", "League of Legends"],
+        answer: "Rocket League"
+      },
+      {
+        q: "¿Qué empresa creó la saga “PlayStation”?",
+        options: ["Microsoft", "Sony", "Nintendo", "Ubisoft"],
+        answer: "Sony"
+      },
+      {
+        q: "¿Qué videojuego ganó el premio “Juego del Año” en 2022 en The Game Awards?",
+        options: ["Eldeng Ring", "God of War: Ragnarok", "Minecraft", "FIFA 23"],
+        answer: "Eldeng Ring"
+      },
+      {
+        q: "¿Cuál de estos juegos es de mundo abierto?",
+        options: ["Tetris", "GTA V", "Among Us", "Fall Guys"],
+        answer: "GTA V"
+      },
+      {
+        q: "¿Qué videojuego tiene como lema “¡Atrápalos a todos!”?",
+        options: ["Pokemón", "Digimon", "Mario Kart", "Sonic"],
+        answer: "Pokemón"
+      }
+    ];
+
+    let current = 0;
+    let score = 0;
+
+    const questionEl = document.getElementById("question");
+    const optionsEl = document.getElementById("options");
+    const feedbackEl = document.getElementById("feedback");
+    const nextBtn = document.getElementById("nextBtn");
+    const resultEl = document.getElementById("result");
+    const scoreEl = document.getElementById("score");
+
+    function loadQuestion() {
+      const q = questions[current];
+      questionEl.textContent = q.q;
+      optionsEl.innerHTML = "";
+      feedbackEl.textContent = "";
+      nextBtn.disabled = true;
+
+      q.options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.textContent = opt;
+        btn.onclick = () => selectAnswer(btn, opt === q.answer);
+        optionsEl.appendChild(btn);
+      });
+    }
+
+    function selectAnswer(button, correct) {
+      Array.from(optionsEl.children).forEach(b => b.disabled = true);
+      if (correct) {
+        button.classList.add("correct");
+        feedbackEl.textContent = "✅ ¡Correcto!";
+        score++;
+      } else {
+        button.classList.add("wrong");
+        feedbackEl.textContent = "❌ Incorrecto";
+      }
+      nextBtn.disabled = false;
+    }
+
+    nextBtn.addEventListener("click", () => {
+      current++;
+      if (current < questions.length) {
+        loadQuestion();
+      } else {
+        endGame();
+      }
+    });
+
+    function endGame() {
+      document.getElementById("quiz").classList.add("hidden");
+      resultEl.classList.remove("hidden");
+      scoreEl.textContent = `${score} / ${questions.length}`;
+    }
+
+    // Iniciar el juego
+    loadQuestion();
+  </script>
+</body>
+</html>
